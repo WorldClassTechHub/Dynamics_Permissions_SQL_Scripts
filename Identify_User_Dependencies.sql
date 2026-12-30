@@ -1,0 +1,21 @@
+-- Identify User Dependencies
+
+SELECT A.*
+FROM dbo.SY60100 A
+JOIN #TargetUsers U ON A.USERID = U.USERID;
+
+SELECT A.*
+FROM dbo.SY10500 A
+JOIN #TargetUsers U ON A.USERID = U.USERID;
+
+SELECT A.*
+FROM dbo.SY10550 A
+JOIN #TargetUsers U ON A.USERID = U.USERID;
+
+SELECT A.*
+FROM dbo.SY10000 A
+JOIN #TargetUsers U ON A.USERID = U.USERID;
+
+SELECT A.*
+FROM dbo.ACTIVITY A
+JOIN #TargetUsers U ON A.USERID = U.USERID;

@@ -1,0 +1,19 @@
+USE DYNAMICS;
+
+SELECT
+    X.USERID,
+    U.USERNAME,
+    L.LastLogin,
+    DATEDIFF(DAY, L.LastLogin, GETDATE()) AS DaysSinceLastLogin
+FROM #TargetUsers X
+LEFT JOIN dbo.SY01400 U
+    ON X.USERID = U.USERID
+LEFT JOIN (
+    SELECT
+        USERID,
+        MAX(DATE1 + TIME1) AS LastLogin
+    FROM dbo.SY05000
+    WHERE INQYTYPE = 2
+    GROUP BY USERID
+) L ON X.USERID = L.USERID
+ORDER BY L.LastLogin ASC;
